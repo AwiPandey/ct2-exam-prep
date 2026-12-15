@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CT 2 &amp; Exam Prep Cockpit</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #192442;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 16px 48px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 18px 22px;
+      background: rgba(18, 26, 48, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 66px;
+      resize: vertical;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filters > * {
+      flex: 1 1 150px;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topic-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .topic-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .badge-subject {
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+    }
+
+    .badge-not-started {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .badge-revising {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .badge-mastered {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .topic-note {
+      color: var(--muted);
+      font-size: 0.87rem;
+      white-space: pre-line;
+    }
+
+    .topic-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .topic-actions button {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Timer */
+    .timer-box {
+      text-align: center;
+      padding: 10px 0 4px;
+    }
+
+    .timer-display {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      margin: 8px 0 14px;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preset-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-row button {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Flashcard */
+    .flashcard {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flashcard-q {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .flashcard-a {
+      background: rgba(16, 185, 129, 0.1);
+      border-left: 3px solid var(--success);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #d1fae5;
+      display: none;
+    }
+
+    .flashcard-a.visible {
+      display: block;
+    }
+
+    .flashcard-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>CT 2 &amp; Exam Prep Cockpit</h1>
+        <p>Focused syllabus tracking, active-recall flashcards, and 25-minute sprint timer</p>
+      </div>
+      <div class="header-actions">
+        <button id="loadSampleBtn" type="button">Load Sample CT Topics</button>
+        <button id="clearAllBtn" class="btn-danger" type="button">Reset Data</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Study progress overview">
+      <div class="stat-card">
+        <div class="stat-label">Total Topics</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Mastered</div>
+        <div class="stat-value" id="statMastered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Revising Now</div>
+        <div class="stat-value" id="statRevising">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Readiness</div>
+        <div class="stat-value" id="statPercent">0%</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <div>
+        <section class="panel">
+          <div class="panel-title">
+            <span>Add CT 2 Topic / Key Concept</span>
+          </div>
+          <form id="topicForm" class="form-grid">
+            <input type="text" id="subjectInput" placeholder="Subject (e.g., OS, DBMS, DSA)" required />
+            <select id="statusInput">
+              <option value="Not Started">Not Started</option>
+              <option value="Revising">Revising</option>
+              <option value="Mastered">Mastered</option>
+            </select>
+            <input type="text" id="titleInput" class="full-span" placeholder="Topic name (e.g., Deadlock Conditions & Banker's Algorithm)" required />
+            <textarea id="noteInput" class="full-span" placeholder="Key formula, definition, or self-test answer for rapid revision..."></textarea>
+            <div class="full-span">
+              <button type="submit" class="btn-primary" style="width: 100%;">+ Add Topic to Cockpit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>Syllabus &amp; Revision Queue</span>
+          </div>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="Search topic or note..." />
+            <select id="filterSubject">
+              <option value="ALL">All Subjects</option>
+            </select>
+            <select id="filterStatus">
+              <option value="ALL">All Statuses</option>
+              <option value="Not Started">Not Started</option>
+              <option value="Revising">Revising</option>
+              <option value="Mastered">Mastered</option>
+            </select>
+          </div>
+          <div id="topicList" class="topic-list"></div>
+        </section>
+      </div>
+
+      <div>
+        <section class="panel">
+          <div class="panel-title">
+            <span>Focus Sprint Timer</span>
+          </div>
+          <div class="preset-row">
+            <button type="button" data-mins="15">15m Quick</button>
+            <button type="button" data-mins="25">25m Sprint</button>
+            <button type="button" data-mins="50">50m Deep</button>
+          </div>
+          <div class="timer-box">
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+              <button type="button" id="startTimerBtn" class="btn-primary">Start</button>
+              <button type="button" id="pauseTimerBtn">Pause</button>
+              <button type="button" id="resetTimerBtn">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>Active Recall Flashcard</span>
+            <span id="cardCounter" style="font-size: 0.82rem; color: var(--muted);">0 / 0</span>
+          </div>
+          <div class="flashcard">
+            <div>
+              <span class="badge badge-subject" id="cardSubject">Subject</span>
+              <div class="flashcard-q" id="cardQuestion">Add topics with revision notes to practice recall.</div>
+            </div>
+            <div class="flashcard-a" id="cardAnswer"></div>
+          </div>
+          <div class="flashcard-nav">
+            <button type="button" id="prevCardBtn">Prev</button>
+            <button type="button" id="toggleAnswerBtn" class="btn-success">Show / Hide Key Note</button>
+            <button type="button" id="nextCardBtn">Next</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ct2_exam_prep_cockpit_v1";
+    const STATUS_ORDER = ["Not Started", "Revising", "Mastered"];
+
+    const SAMPLE_TOPICS = [
+      {
+        id: crypto.randomUUID(),
+        subject: "DBMS",
+        title: "Normalization (1NF, 2NF, 3NF, BCNF)",
+        status: "Revising",
+        note: "3NF removes transitive dependency while preserving dependency; BCNF requires every determinant to be a candidate key."
+      },
+      {
+        id: crypto.randomUUID(),
+        subject: "OS",
+        title: "Coffman's 4 Conditions for Deadlock",
+        status: "Mastered",
+        note: "Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait. All 4 must hold simultaneously."
+      },
+      {
+        id: crypto.randomUUID(),
+        subject: "DSA",
+        title: "Binary Search Tree & Balanced Trees",
+        status: "Not Started",
+        note: "Avg search/insert/delete is O(log n); worst-case skewed BST degrades to O(n)."
+      }
+    ];
+
+    let topics = loadTopics();
+    let cardIndex = 0;
+
+    // Timer state
+    let totalSeconds = 25 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+
+    const topicForm = document.getElementById("topicForm");
+    const subjectInput = document.getElementById("subjectInput");
+    const statusInput = document.getElementById("statusInput");
+    const titleInput = document.getElementById("titleInput");
+    const noteInput = document.getElementById("noteInput");
+    const searchInput = document.getElementById("searchInput");
+    const filterSubject = document.getElementById("filterSubject");
+    const filterStatus = document.getElementById("filterStatus");
+    const topicList = document.getElementById("topicList");
+
+    function loadTopics() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...SAMPLE_TOPICS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...SAMPLE_TOPICS];
+      } catch {
+        return [...SAMPLE_TOPICS];
+      }
+    }
+
+    function saveTopics() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(topics));
+    }
+
+    function statusBadgeClass(status) {
+      if (status === "Mastered") return "badge-mastered";
+      if (status === "Revising") return "badge-revising";
+      return "badge-not-started";
+    }
+
+    function updateStats() {
+      const total = topics.length;
+      const mastered = topics.filter(t => t.status === "Mastered").length;
+      const revising = topics.filter(t => t.status === "Revising").length;
+      const pct = total === 0 ? 0 : Math.round((mastered / total) * 100);
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statMastered").textContent = mastered;
+      document.getElementById("statRevising").textContent = revising;
+      document.getElementById("statPercent").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function syncSubjectFilter() {
+      const current = filterSubject.value;
+      const subjects = [...new Set(topics.map(t => t.subject.trim()).filter(Boolean))].sort();
+      filterSubject.innerHTML = `<option value="ALL">All Subjects</option>` +
+        subjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      if (subjects.includes(current)) {
+        filterSubject.value = current;
+      } else {
+        filterSubject.value = "ALL";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderTopics() {
+      syncSubjectFilter();
+      updateStats();
+
+      const query = searchInput.value.trim().toLowerCase();
+      const subj = filterSubject.value;
+      const stat = filterStatus.value;
+
+      const filtered = topics.filter(item => {
+        const matchesSubj = subj === "ALL" || item.subject === subj;
+        const matchesStat = stat === "ALL" || item.status === stat;
+        const matchesQuery = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.subject.toLowerCase().includes(query) ||
+          (item.note || "").toLowerCase().includes(query);
+        return matchesSubj && matchesStat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        topicList.innerHTML = `<div class="empty-state">No matching topics found. Add a new topic above or adjust filters.</div>`;
+      } else {
+        topicList.innerHTML = filtered.map(item => `
+          <article class="topic-card" data-id="${item.id}">
+            <div class="topic-top">
+              <div>
+                <span class="badge badge-subject">${escapeHtml(item.subject)}</span>
+                <span class="badge ${statusBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+                <div class="topic-title" style="margin-top: 6px;">${escapeHtml(item.title)}</div>
+              </div>
+            </div>
+            ${item.note ? `<div class="topic-note">${escapeHtml(item.note)}</div>` : ""}
+            <div class="topic-actions">
+              <button type="button" data-action="cycle">Cycle Status</button>
+              <button type="button" data-action="master" class="btn-success">Mark Mastered</button>
+              <button type="button" data-action="delete" class="btn-danger">Delete</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const cardSubject = document.getElementById("cardSubject");
+      const cardQuestion = document.getElementById("cardQuestion");
+      const cardAnswer = document.getElementById("cardAnswer");
+      const cardCounter = document.getElementById("cardCounter");
+
+      cardAnswer.classList.remove("visible");
+
+      if (topics.length === 0) {
+        cardCounter.textContent = "0 / 0";
+        cardSubject.textContent = "No Topics";
+        cardQuestion.textContent = "Add a topic with revision notes to start active recall.";
+        cardAnswer.textContent = "";
+        return;
+      }
+
+      if (cardIndex >= topics.length) cardIndex = 0;
+      if (cardIndex < 0) cardIndex = topics.length - 1;
+
+      const current = topics[cardIndex];
+      cardCounter.textContent = `${cardIndex + 1} / ${topics.length}`;
+      cardSubject.textContent = current.subject;
+      cardQuestion.textContent = `Explain key points for: ${current.title}`;
+      cardAnswer.textContent = current.note || "No revision note saved for this topic yet.";
+    }
+
+    topicForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const subject = subjectInput.value.trim();
+      const title = titleInput.value.trim();
+      const note = noteInput.value.trim();
+      const status = statusInput.value;
+
+      if (!subject || !title) return;
+
+      topics.unshift({
+        id: crypto.randomUUID(),
+        subject,
+        title,
+        status,
+        note
+      });
+
+      saveTopics();
+      renderTopics();
+      titleInput.value = "";
+      noteInput.value = "";
+      titleInput.focus();
+    });
+
+    topicList.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const card = btn.closest(".topic-card");
+      const id = card?.dataset.id;
+      const idx = topics.findIndex(t => t.id === id);
+      if (idx === -1) return;
+
+      const action = btn.dataset.action;
+      if (action === "delete") {
+        topics.splice(idx, 1);
+      } else if (action === "master") {
+        topics[idx].status = "Mastered";
+      } else if (action === "cycle") {
+        const nextIdx = (STATUS_ORDER.indexOf(topics[idx].status) + 1) % STATUS_ORDER.length;
+        topics[idx].status = STATUS_ORDER[nextIdx];
+      }
+
+      saveTopics();
+      renderTopics();
+    });
+
+    searchInput.addEventListener("input", renderTopics);
+    filterSubject.addEventListener("change", renderTopics);
+    filterStatus.addEventListener("change", renderTopics);
+
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      topics = [...SAMPLE_TOPICS.map(t => ({ ...t, id: crypto.randomUUID() }))];
+      saveTopics();
+      renderTopics();
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      topics = [];
+      saveTopics();
+      renderTopics();
+    });
+
+    // Flashcard controls
+    document.getElementById("toggleAnswerBtn").addEventListener("click", () => {
+      if (topics.length === 0) return;
+      document.getElementById("cardAnswer").classList.toggle("visible");
+    });
+
+    document.getElementById("prevCardBtn").addEventListener("click", () => {
+      cardIndex -= 1;
+      renderFlashcard();
+    });
+
+    document.getElementById("nextCardBtn").addEventListener("click", () => {
+      cardIndex += 1;
+      renderFlashcard();
+    });
+
+    // Timer logic
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const secs = String(remainingSeconds % 60).padStart(2, "0");
+      timerDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => {
+          osc.stop();
+          ctx.close();
+        }, 350);
+      } catch {
+        // Ignore audio context restriction if blocked
+      }
+    }
+
+    function setTimerMinutes(mins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+    }
+
+    document.querySelectorAll(".preset-row button[data-mins]").forEach(btn => {
+      btn.addEventListener("click", () => setTimerMinutes(Number(btn.dataset.mins)));
+    });
+
+    document.getElementById("startTimerBtn").addEventListener("click", () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds -= 1;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          playBeep();
+        }
+      }, 1000);
+    });
+
+    document.getElementById("pauseTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+    });
+
+    updateTimerDisplay();
+    renderTopics();
+  </script>
+</body>
+</html>
